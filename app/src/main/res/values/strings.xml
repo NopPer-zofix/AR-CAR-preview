@@ -1,0 +1,34 @@
+<resources>
+    <string name="app_name">DriveView AR</string>
+    <string name="back">Back</string>
+    <string name="coming_soon">This screen is under construction.</string>
+
+    <string name="nav_search">Search</string>
+    <string name="nav_listings">Listings</string>
+    <string name="nav_scan">Scan</string>
+
+    <string name="login_title">Welcome back</string>
+    <string name="login_tagline">Find a car and see it in your space.</string>
+    <string name="login_sign_in">Sign in</string>
+
+    <string name="search_title">Marketplace search</string>
+    <string name="search_body_type">Body type</string>
+    <string name="search_show_cars">Show cars</string>
+    <string name="search_scan">Scan a car</string>
+    <string name="body_sedan">Sedan</string>
+    <string name="body_hatchback">Hatchback</string>
+    <string name="body_suv">SUV</string>
+    <string name="body_estate">Estate</string>
+
+    <string name="listings_title">Available listings</string>
+    <string name="listings_sample_car">Sample car</string>
+    <string name="listings_sample_details">2021 · 38,000 km · Hybrid</string>
+    <string name="listings_sample_price">€14,900</string>
+    <string name="ar_badge">AR</string>
+
+    <string name="car_title">Car page</string>
+    <string name="car_view_in_ar">View in AR</string>
+
+    <string name="ar_title">AR preview</string>
+    <string name="recognition_title">Car recognition</string>
+</resources>
