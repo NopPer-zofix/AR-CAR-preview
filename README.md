@@ -31,6 +31,37 @@ Afterwards <http://localhost:8080/api/v1/cars/count> should show `{"count":30}`.
 
 Add a new file to `backend/migrations`, such as `V5__what_changes.sql`. Never edit a migration that is already on `main`.
 
+## Run the app
+
+Open the project in Android Studio and run it on an emulator with Google Play, with the backend running. The build reads
+`API_PORT` and `GOOGLE_CLIENT_ID` from `.env`, so sync Gradle after changing them.
+
+On Android 17, debug builds ask to access devices on the local network. Allow it, or the app cannot reach the backend.
+
+For a real phone on the same network, set `APP_API_URL` in `.env` to your PC's address, such as
+`http://192.168.1.20:8080/api/v1/`.
+
+Check the app with:
+
+```
+./gradlew ktlintCheck detekt lintDebug testDebugUnitTest assembleDebug
+```
+
+### How sign-in works
+
+- `DriveViewContent` shows the login screen or the app, depending on whether tokens are stored. Screens never check this
+  themselves.
+- `EncryptedTokenStore` keeps the access and refresh tokens, encrypted with a key from the Android Keystore.
+- `TokenInterceptor` adds the access token to every request. When the API answers 401, `TokenRefresher` gets new tokens
+  and repeats the request once. If the API refuses the refresh token, the user is signed out.
+- For a new API, add a Retrofit interface and create it from the injected `Retrofit`. Tokens are then handled for you.
+  Only `AuthApi` has its own client.
+- Wrap calls in `apiCall { }`. It returns `Success`, `Rejected` with the status and invalid fields, or `Unreachable`.
+- Unit tests answer with the examples in `docs/api`, so they fail when the app and the API disagree.
+
+If Google's window closes by itself, check the SHA-1 and package name of the Android client ID. Logcat shows the reason
+under `GoogleSignIn`.
+
 ## Test the backend
 
 You need Python 3.13, and Docker running, because the tests start their own PostgreSQL.

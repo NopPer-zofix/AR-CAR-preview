@@ -7,7 +7,7 @@ Tracks the phases in [the roadmap](DriveView_AR_Android_roadmap.pdf). Last updat
 | 0. Foundations | Code done, gate open |
 | 1. Skeleton and design system | Code done, gate open |
 | 2. Backend and database | Code done, gate open |
-| 3. Accounts and discovery | Next |
+| 3. Accounts and discovery | In progress |
 | 4. Car page and price intelligence | Not started |
 | 5. AR preview | Not started |
 | 6. Car recognition | Not started |
@@ -29,7 +29,7 @@ Tracks the phases in [the roadmap](DriveView_AR_Android_roadmap.pdf). Last updat
 - [x] First commit pushed and CI green on GitHub
 - [x] Backend setup, clean reset and toolchain written in the README
 - [ ] Clean database reset tried once from the README
-- [ ] Google sign-in client IDs
+- [x] Google sign-in client IDs
 - [ ] ARCore phone confirmed
 
 ## Phase 1. Skeleton and design system
@@ -57,8 +57,10 @@ Tracks the phases in [the roadmap](DriveView_AR_Android_roadmap.pdf). Last updat
 
 ## Phase 3. Accounts and discovery
 
-- [ ] Login and sign-up screens connected to the API (FR1)
-- [ ] Encrypted token storage, refresh and sign-out
+- [x] Network module with error mapping (1.6); no fake API, because the real one is ready
+- [x] Login and sign-up screens connected to the API (FR1)
+- [x] Encrypted token storage, refresh and sign-out
+- [x] Sign-up and sign-in checked on the emulator against the real API
 - [ ] Search filters, live match count and price histogram (FR2)
 - [ ] Listings from the API with sorting and paging (FR3)
 - [ ] Offline cache with Room

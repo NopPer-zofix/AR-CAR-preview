@@ -1,10 +1,14 @@
 package com.driveview.ar.navigation
 
 import androidx.compose.foundation.layout.consumeWindowInsets
+import androidx.compose.foundation.layout.imePadding
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.Scaffold
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
 import androidx.compose.ui.Modifier
+import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewmodel.navigation3.rememberViewModelStoreNavEntryDecorator
 import androidx.navigation3.runtime.NavKey
 import androidx.navigation3.runtime.entryProvider
@@ -12,15 +16,27 @@ import androidx.navigation3.runtime.rememberNavBackStack
 import androidx.navigation3.runtime.rememberSaveableStateHolderNavEntryDecorator
 import androidx.navigation3.ui.NavDisplay
 import com.driveview.ar.feature.ar.ArScreen
-import com.driveview.ar.feature.auth.LoginScreen
+import com.driveview.ar.feature.auth.presentation.AuthGateViewModel
+import com.driveview.ar.feature.auth.presentation.LoginScreen
 import com.driveview.ar.feature.cardetail.CarDetailScreen
 import com.driveview.ar.feature.listings.ListingsScreen
 import com.driveview.ar.feature.recognition.RecognitionScreen
 import com.driveview.ar.feature.search.SearchScreen
 
+/** Shows the login screen or the app, depending on whether there is a session. */
 @Composable
-fun AppNavDisplay() {
-    val backStack = rememberNavBackStack(Login)
+fun DriveViewContent(viewModel: AuthGateViewModel = hiltViewModel()) {
+    val isSignedIn by viewModel.isSignedIn.collectAsStateWithLifecycle()
+    when (isSignedIn) {
+        null -> Unit
+        false -> Scaffold { LoginScreen(Modifier.padding(it).consumeWindowInsets(it).imePadding()) }
+        true -> AppNavDisplay(onSignOut = viewModel::onSignOut)
+    }
+}
+
+@Composable
+private fun AppNavDisplay(onSignOut: () -> Unit) {
+    val backStack = rememberNavBackStack(Search)
     val currentTab = Tab.entries.find { it.route == backStack.last() }
 
     Scaffold(
@@ -36,13 +52,11 @@ fun AppNavDisplay() {
                 rememberViewModelStoreNavEntryDecorator()
             ),
             entryProvider = entryProvider {
-                entry<Login> {
-                    LoginScreen(onSignIn = { backStack.replaceAll(Search) })
-                }
                 entry<Search> {
                     SearchScreen(
                         onShowCars = { backStack.openTab(Listings) },
-                        onScan = { backStack.openTab(Recognition) }
+                        onScan = { backStack.openTab(Recognition) },
+                        onSignOut = onSignOut
                     )
                 }
                 entry<Listings> {
@@ -71,11 +85,6 @@ internal fun MutableList<NavKey>.open(route: NavKey) {
 
 internal fun MutableList<NavKey>.close(route: NavKey) {
     if (size > 1 && last() == route) removeAt(lastIndex)
-}
-
-internal fun MutableList<NavKey>.replaceAll(route: NavKey) {
-    add(route)
-    while (size > 1) removeAt(0)
 }
 
 internal fun MutableList<NavKey>.openTab(route: NavKey) {

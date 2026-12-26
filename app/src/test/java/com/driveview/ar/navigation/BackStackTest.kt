@@ -6,13 +6,6 @@ import org.junit.Test
 
 class BackStackTest {
     @Test
-    fun `signing in removes login from the stack`() {
-        val stack = mutableListOf<NavKey>(Login)
-        stack.replaceAll(Search)
-        assertEquals(listOf(Search), stack)
-    }
-
-    @Test
     fun `repeated taps open and close a screen only once`() {
         val stack = mutableListOf<NavKey>(Search, Listings)
         repeat(2) { stack.open(CarDetail("1")) }
