@@ -25,11 +25,11 @@ docker compose down -v
 docker compose up --build
 ```
 
-Afterwards <http://localhost:8080/api/v1/cars/count> should show `{"count":30}`.
+Afterwards <http://localhost:8080/api/v1/cars/count> should show `{"count":34}`.
 
 ### Change the database
 
-Add a new file to `backend/migrations`, such as `V5__what_changes.sql`. Never edit a migration that is already on `main`.
+Add a new file to `backend/migrations`, such as `V6__what_changes.sql`. Never edit a migration that is already on `main`.
 
 ## Run the app
 
@@ -58,6 +58,9 @@ Check the app with:
   Only `AuthApi` has its own client.
 - Wrap calls in `apiCall { }`. It returns `Success`, `Rejected` with the status and invalid fields, or `Unreachable`.
 - Unit tests answer with the examples in `docs/api`, so they fail when the app and the API disagree.
+
+If Logcat shows `[28444] Developer console is not set up correctly`, `GOOGLE_CLIENT_ID` in `.env` is probably the Android
+client ID. It must be the Web one. Restart the backend and rebuild the app after changing it.
 
 If Google's window closes by itself, check the SHA-1 and package name of the Android client ID. Logcat shows the reason
 under `GoogleSignIn`.

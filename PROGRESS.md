@@ -42,7 +42,7 @@ Tracks the phases in [the roadmap](DriveView_AR_Android_roadmap.pdf). Last updat
 
 ## Phase 2. Backend and database
 
-- [x] Schema and 30 demo cars
+- [x] Schema and 34 demo cars
 - [x] Register, login, refresh
 - [x] Google sign-in endpoint, tested with mocked Google responses only
 - [x] Car search, count, price histogram and details
@@ -61,7 +61,8 @@ Tracks the phases in [the roadmap](DriveView_AR_Android_roadmap.pdf). Last updat
 - [x] Login and sign-up screens connected to the API (FR1)
 - [x] Encrypted token storage, refresh and sign-out
 - [x] Sign-up and sign-in checked on the emulator against the real API
-- [ ] Search filters, live match count and price histogram (FR2)
+- [x] Search filters, live match count and price histogram (FR2)
+- [x] Search screen checked on a device
 - [ ] Listings from the API with sorting and paging (FR3)
 - [ ] Offline cache with Room
 

@@ -72,6 +72,10 @@ def price_histogram(db: Connection, criteria: SearchCriteria) -> dict:
     return {"min": rows[0]["low"], "max": rows[0]["high"], "buckets": buckets}
 
 
+def locations(db: Connection) -> list[str]:
+    return [row["location"] for row in db.execute("SELECT DISTINCT location FROM cars ORDER BY location")]
+
+
 def find(db: Connection, car_id: UUID) -> dict | None:
     return db.execute(
         """

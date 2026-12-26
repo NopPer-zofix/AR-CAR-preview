@@ -1,6 +1,7 @@
 <resources>
     <string name="app_name">DriveView AR</string>
     <string name="back">Back</string>
+    <string name="retry">Try again</string>
     <string name="coming_soon">This screen is under construction.</string>
 
     <string name="nav_search">Search</string>
@@ -30,16 +31,33 @@
     <string name="error_too_many_attempts">Too many failed attempts. Try again in 15 minutes.</string>
     <string name="error_google">Google sign-in did not work. Try again or use your email.</string>
     <string name="error_offline">Cannot reach the server. Check your connection and try again.</string>
+    <string name="error_load_cars">Could not load the cars.</string>
     <string name="error_unexpected">Something went wrong. Try again.</string>
 
     <string name="search_title">Marketplace search</string>
     <string name="search_body_type">Body type</string>
+    <string name="search_price">Price</string>
+    <string name="search_price_range">€%1$s to €%2$s</string>
+    <string name="search_price_unknown">Prices appear here once they are loaded.</string>
+    <string name="search_fuel">Fuel</string>
+    <string name="search_location">Location</string>
+    <string name="search_ar_only">Only cars I can view in AR</string>
+    <string name="search_clear">Clear filters</string>
+    <string name="search_no_cars">No cars match</string>
     <string name="search_show_cars">Show cars</string>
+    <plurals name="search_show_count">
+        <item quantity="one">Show %,d car</item>
+        <item quantity="other">Show %,d cars</item>
+    </plurals>
     <string name="search_scan">Scan a car</string>
     <string name="body_sedan">Sedan</string>
     <string name="body_hatchback">Hatchback</string>
     <string name="body_suv">SUV</string>
     <string name="body_estate">Estate</string>
+    <string name="fuel_petrol">Petrol</string>
+    <string name="fuel_diesel">Diesel</string>
+    <string name="fuel_hybrid">Hybrid</string>
+    <string name="fuel_electric">Electric</string>
 
     <string name="listings_title">Available listings</string>
     <string name="listings_sample_car">Sample car</string>

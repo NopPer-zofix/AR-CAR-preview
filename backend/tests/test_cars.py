@@ -8,9 +8,9 @@ def test_list_is_paged_without_overlap(client):
     first = client.get(CARS).json()
     second = client.get(CARS, params={"page": 2}).json()
 
-    assert first["total"] == second["total"] == 30
-    assert (len(first["items"]), len(second["items"])) == (20, 10)
-    assert len({car["id"] for car in first["items"] + second["items"]}) == 30
+    assert first["total"] == second["total"] == 34
+    assert (len(first["items"]), len(second["items"])) == (20, 14)
+    assert len({car["id"] for car in first["items"] + second["items"]}) == 34
 
 
 def test_filters_combine(client):
