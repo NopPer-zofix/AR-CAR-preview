@@ -1,0 +1,16 @@
+{
+  "request": {
+    "method": "POST",
+    "path": "/api/v1/auth/google",
+    "auth": false,
+    "body": {
+      "idToken": "example-google-id-token"
+    }
+  },
+  "response": {
+    "status": 409,
+    "body": {
+      "detail": "This email already has a password account"
+    }
+  }
+}

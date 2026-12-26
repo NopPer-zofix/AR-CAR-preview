@@ -1,0 +1,16 @@
+{
+  "request": {
+    "method": "POST",
+    "path": "/api/v1/auth/refresh",
+    "auth": false,
+    "body": {
+      "refreshToken": "example-refresh-token"
+    }
+  },
+  "response": {
+    "status": 401,
+    "body": {
+      "detail": "Invalid or expired refresh token"
+    }
+  }
+}

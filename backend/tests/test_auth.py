@@ -37,7 +37,7 @@ def test_register_rejects_duplicate_and_invalid_input(client, register):
     body = {"email": "not-an-email", "password": "hunter2", "displayName": ""}
     response = client.post("/api/v1/auth/register", json=body)
     assert response.status_code == 422
-    assert len(response.json()["detail"]) == 3
+    assert [error["field"] for error in response.json()["errors"]] == ["email", "password", "displayName"]
     assert "hunter2" not in response.text
 
 

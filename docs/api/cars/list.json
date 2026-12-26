@@ -1,0 +1,78 @@
+{
+  "request": {
+    "method": "GET",
+    "path": "/api/v1/cars?make=BMW&sort=priceAsc",
+    "auth": false,
+    "body": null
+  },
+  "response": {
+    "status": 200,
+    "body": {
+      "items": [
+        {
+          "id": "00000000-0000-4000-9000-000000000008",
+          "make": "BMW",
+          "model": "320i",
+          "year": 2018,
+          "price": 21500,
+          "marketPrice": 22400,
+          "mileageKm": 92000,
+          "fuel": "petrol",
+          "gearbox": "automatic",
+          "bodyType": "sedan",
+          "location": "Larnaca",
+          "imageUrl": "images/sedan.png",
+          "modelUrl": "models/sedan.glb"
+        },
+        {
+          "id": "00000000-0000-4000-9000-000000000007",
+          "make": "BMW",
+          "model": "320i",
+          "year": 2020,
+          "price": 27900,
+          "marketPrice": 31500,
+          "mileageKm": 56000,
+          "fuel": "petrol",
+          "gearbox": "automatic",
+          "bodyType": "sedan",
+          "location": "Limassol",
+          "imageUrl": "images/sedan.png",
+          "modelUrl": "models/sedan.glb"
+        },
+        {
+          "id": "00000000-0000-4000-9000-000000000009",
+          "make": "BMW",
+          "model": "X3",
+          "year": 2021,
+          "price": 42900,
+          "marketPrice": 43900,
+          "mileageKm": 37000,
+          "fuel": "diesel",
+          "gearbox": "automatic",
+          "bodyType": "suv",
+          "location": "Nicosia",
+          "imageUrl": "images/suv.png",
+          "modelUrl": "models/suv.glb"
+        },
+        {
+          "id": "00000000-0000-4000-9000-000000000010",
+          "make": "BMW",
+          "model": "i4",
+          "year": 2023,
+          "price": 49900,
+          "marketPrice": 54800,
+          "mileageKm": 18000,
+          "fuel": "electric",
+          "gearbox": "automatic",
+          "bodyType": "sedan",
+          "location": "Limassol",
+          "imageUrl": "images/sedan.png",
+          "modelUrl": "models/sedan.glb"
+        }
+      ],
+      "page": 1,
+      "pageSize": 20,
+      "total": 4
+    }
+  }
+}

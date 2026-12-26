@@ -1,0 +1,72 @@
+# DriveView AR
+
+An Android app for finding a car and seeing it in your own space, with a REST API on PostgreSQL.
+[PROGRESS.md](PROGRESS.md) shows what is done.
+
+## Run the backend
+
+You need Docker.
+
+1. Copy `.env.example` to `.env` and fill in `DB_PASSWORD` and `JWT_SECRET`. The file says where each value comes from.
+2. Run `docker compose up --build`. This starts PostgreSQL, applies the migrations and demo data, then starts the API.
+3. Open <http://localhost:8080/api/v1/health>. It should show `{"status":"ok"}`.
+
+If you change `API_PORT` in `.env`, use that port instead of 8080 in these addresses.
+
+The API documentation is at <http://localhost:8080/docs>. To browse the database, run
+`docker compose --profile tools up -d adminer` and open <http://localhost:8081> (server `db`).
+
+### Start again with a clean database
+
+This deletes all local data, including accounts, and loads the demo data again:
+
+```
+docker compose down -v
+docker compose up --build
+```
+
+Afterwards <http://localhost:8080/api/v1/cars/count> should show `{"count":30}`.
+
+### Change the database
+
+Add a new file to `backend/migrations`, such as `V5__what_changes.sql`. Never edit a migration that is already on `main`.
+
+## Test the backend
+
+You need Python 3.13, and Docker running, because the tests start their own PostgreSQL.
+
+```
+cd backend
+pip install -r requirements-dev.txt
+ruff check .
+ruff format --check .
+pytest
+```
+
+## API examples
+
+`docs/api` holds an example request and response for every JSON endpoint, for the app's contract tests. A backend test
+fails when an example no longer matches the API. After a deliberate API change, run the tests once with the environment
+variable `UPDATE_EXAMPLES=1` and review the diff.
+
+## Errors
+
+Every error has a `detail` text. Invalid requests (422) also list the fields; `field` is `null` when the problem
+is not about one field.
+
+```json
+{"detail": "Invalid request", "errors": [{"field": "email", "message": "..."}]}
+```
+
+## Google sign-in
+
+1. In the [Google Cloud console](https://console.cloud.google.com/apis/credentials), create an OAuth client ID of type
+   Web application and put it in `.env` as `GOOGLE_CLIENT_ID`.
+2. Create a second one of type Android with package `com.driveview.ar` and the debug SHA-1 from
+   `./gradlew signingReport`. The API does not need this ID.
+3. Restart the API with `docker compose up -d`.
+
+## Backend toolchain
+
+The backend uses Python 3.13 with FastAPI, not the plain Java named in the roadmap. Packages are installed with pip
+from pinned versions, and Flyway runs the migrations as its own Compose service.

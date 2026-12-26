@@ -1,0 +1,14 @@
+{
+  "request": {
+    "method": "GET",
+    "path": "/api/v1/cars/00000000-0000-4000-9000-999999999999",
+    "auth": false,
+    "body": null
+  },
+  "response": {
+    "status": 404,
+    "body": {
+      "detail": "Car not found"
+    }
+  }
+}

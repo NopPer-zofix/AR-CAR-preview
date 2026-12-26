@@ -1,0 +1,33 @@
+{
+  "request": {
+    "method": "POST",
+    "path": "/api/v1/me/price-alerts",
+    "auth": true,
+    "body": {
+      "make": "BMW",
+      "bodyType": [
+        "sedan"
+      ],
+      "priceMax": 30000
+    }
+  },
+  "response": {
+    "status": 201,
+    "body": {
+      "id": "00000000-0000-4000-a000-000000000001",
+      "filters": {
+        "bodyType": [
+          "sedan"
+        ],
+        "priceMin": null,
+        "priceMax": 30000,
+        "fuel": [],
+        "arOnly": false,
+        "location": null,
+        "make": "BMW",
+        "model": null
+      },
+      "createdAt": "2026-12-26T12:00:00.123456Z"
+    }
+  }
+}

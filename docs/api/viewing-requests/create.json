@@ -1,0 +1,23 @@
+{
+  "request": {
+    "method": "POST",
+    "path": "/api/v1/viewing-requests",
+    "auth": true,
+    "body": {
+      "carId": "00000000-0000-4000-9000-000000000007",
+      "preferredTime": "2099-01-15T10:00:00Z",
+      "message": "Can I see it on Thursday?"
+    }
+  },
+  "response": {
+    "status": 201,
+    "body": {
+      "id": "00000000-0000-4000-a000-000000000001",
+      "carId": "00000000-0000-4000-9000-000000000007",
+      "preferredTime": "2099-01-15T10:00:00Z",
+      "message": "Can I see it on Thursday?",
+      "status": "new",
+      "createdAt": "2026-12-26T12:00:00.123456Z"
+    }
+  }
+}

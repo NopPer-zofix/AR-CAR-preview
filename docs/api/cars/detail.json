@@ -1,0 +1,45 @@
+{
+  "request": {
+    "method": "GET",
+    "path": "/api/v1/cars/00000000-0000-4000-9000-000000000007",
+    "auth": false,
+    "body": null
+  },
+  "response": {
+    "status": 200,
+    "body": {
+      "id": "00000000-0000-4000-9000-000000000007",
+      "make": "BMW",
+      "model": "320i",
+      "year": 2020,
+      "price": 27900,
+      "marketPrice": 31500,
+      "mileageKm": 56000,
+      "fuel": "petrol",
+      "gearbox": "automatic",
+      "powerKw": 135,
+      "bodyType": "sedan",
+      "colour": "Black",
+      "owners": 1,
+      "location": "Limassol",
+      "equipment": [
+        "Air conditioning",
+        "Bluetooth",
+        "Parking camera",
+        "Cruise control"
+      ],
+      "images": [
+        "images/sedan.png"
+      ],
+      "modelUrl": "models/sedan.glb",
+      "dealer": {
+        "id": "00000000-0000-4000-8000-000000000002",
+        "name": "Demo Motors Limassol",
+        "phone": "+357 00 000002",
+        "email": "limassol@example.com",
+        "address": "2 Demo Street",
+        "city": "Limassol"
+      }
+    }
+  }
+}

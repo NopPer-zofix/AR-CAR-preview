@@ -1,0 +1,16 @@
+{
+  "request": {
+    "method": "GET",
+    "path": "/api/v1/cars/price-histogram?make=Nobody",
+    "auth": false,
+    "body": null
+  },
+  "response": {
+    "status": 200,
+    "body": {
+      "min": null,
+      "max": null,
+      "buckets": []
+    }
+  }
+}
