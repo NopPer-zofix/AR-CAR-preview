@@ -108,6 +108,7 @@ def test_car_examples(check):
     check("cars/count", "GET", "/cars/count?bodyType=suv&bodyType=sedan&fuel=petrol&arOnly=true", 200)
     check("cars/price-histogram", "GET", "/cars/price-histogram?bodyType=suv", 200)
     check("cars/price-histogram-empty", "GET", "/cars/price-histogram?make=Nobody", 200)
+    check("cars/locations", "GET", "/cars/locations", 200)
     check("cars/detail", "GET", f"/cars/{CAR}", 200)
     # Estates have no 3D model, so modelUrl is null.
     check("cars/detail-without-ar", "GET", "/cars/00000000-0000-4000-9000-000000000005", 200)

@@ -21,7 +21,7 @@ import com.driveview.ar.feature.auth.presentation.LoginScreen
 import com.driveview.ar.feature.cardetail.CarDetailScreen
 import com.driveview.ar.feature.listings.ListingsScreen
 import com.driveview.ar.feature.recognition.RecognitionScreen
-import com.driveview.ar.feature.search.SearchScreen
+import com.driveview.ar.feature.search.presentation.SearchScreen
 
 /** Shows the login screen or the app, depending on whether there is a session. */
 @Composable

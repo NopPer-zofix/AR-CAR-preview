@@ -30,6 +30,11 @@ def price_histogram(criteria: Annotated[SearchCriteria, Query()], db: Db):
     return cars.price_histogram(db, criteria)
 
 
+@router.get("/locations")
+def list_locations(db: Db) -> list[str]:
+    return cars.locations(db)
+
+
 @router.get("/{car_id}", response_model=CarDetail)
 def get_car(car_id: UUID, db: Db):
     car = cars.find(db, car_id)
