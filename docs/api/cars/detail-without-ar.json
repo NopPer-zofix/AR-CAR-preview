@@ -1,0 +1,43 @@
+{
+  "request": {
+    "method": "GET",
+    "path": "/api/v1/cars/00000000-0000-4000-9000-000000000005",
+    "auth": false,
+    "body": null
+  },
+  "response": {
+    "status": 200,
+    "body": {
+      "id": "00000000-0000-4000-9000-000000000005",
+      "make": "Volkswagen",
+      "model": "Passat",
+      "year": 2018,
+      "price": 14200,
+      "marketPrice": 14500,
+      "mileageKm": 118000,
+      "fuel": "diesel",
+      "gearbox": "automatic",
+      "powerKw": 110,
+      "bodyType": "estate",
+      "colour": "Black",
+      "owners": 2,
+      "location": "Larnaca",
+      "equipment": [
+        "Air conditioning",
+        "Bluetooth"
+      ],
+      "images": [
+        "images/estate.png"
+      ],
+      "modelUrl": null,
+      "dealer": {
+        "id": "00000000-0000-4000-8000-000000000003",
+        "name": "Demo Motors Larnaca",
+        "phone": "+357 00 000003",
+        "email": "larnaca@example.com",
+        "address": "3 Demo Street",
+        "city": "Larnaca"
+      }
+    }
+  }
+}

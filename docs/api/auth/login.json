@@ -1,0 +1,19 @@
+{
+  "request": {
+    "method": "POST",
+    "path": "/api/v1/auth/login",
+    "auth": false,
+    "body": {
+      "email": "buyer@example.com",
+      "password": "correct horse"
+    }
+  },
+  "response": {
+    "status": 200,
+    "body": {
+      "accessToken": "example-access-token",
+      "refreshToken": "example-refresh-token",
+      "expiresIn": 900
+    }
+  }
+}

@@ -1,0 +1,24 @@
+{
+  "request": {
+    "method": "POST",
+    "path": "/api/v1/viewing-requests",
+    "auth": true,
+    "body": {
+      "carId": "00000000-0000-4000-9000-000000000007",
+      "preferredTime": "2020-01-15T10:00:00Z",
+      "message": "Can I see it on Thursday?"
+    }
+  },
+  "response": {
+    "status": 422,
+    "body": {
+      "detail": "Invalid request",
+      "errors": [
+        {
+          "field": "preferredTime",
+          "message": "Input should be in the future"
+        }
+      ]
+    }
+  }
+}

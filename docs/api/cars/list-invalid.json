@@ -1,0 +1,24 @@
+{
+  "request": {
+    "method": "GET",
+    "path": "/api/v1/cars?priceMin=-1&sort=random",
+    "auth": false,
+    "body": null
+  },
+  "response": {
+    "status": 422,
+    "body": {
+      "detail": "Invalid request",
+      "errors": [
+        {
+          "field": "priceMin",
+          "message": "Input should be greater than or equal to 0"
+        },
+        {
+          "field": "sort",
+          "message": "Input should be 'newest', 'priceAsc', 'priceDesc', 'mileageAsc' or 'yearDesc'"
+        }
+      ]
+    }
+  }
+}

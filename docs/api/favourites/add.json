@@ -1,0 +1,12 @@
+{
+  "request": {
+    "method": "PUT",
+    "path": "/api/v1/me/favourites/00000000-0000-4000-9000-000000000007",
+    "auth": true,
+    "body": null
+  },
+  "response": {
+    "status": 204,
+    "body": null
+  }
+}

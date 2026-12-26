@@ -7,7 +7,7 @@ services:
       POSTGRES_DB: ${DB_NAME:?}
       POSTGRES_USER: ${DB_USER:?}
       POSTGRES_PASSWORD: ${DB_PASSWORD:?}
-    ports: ["127.0.0.1:5432:5432"]
+    ports: ["127.0.0.1:${DB_PORT:-5432}:5432"]
     volumes: ["pgdata:/var/lib/postgresql"]
     healthcheck:
       test: ["CMD-SHELL", "pg_isready -h 127.0.0.1 -U $$POSTGRES_USER -d $$POSTGRES_DB"]
@@ -37,7 +37,7 @@ services:
       PGPASSWORD: ${DB_PASSWORD:?}
       JWT_SECRET: ${JWT_SECRET:?}
       GOOGLE_CLIENT_ID: ${GOOGLE_CLIENT_ID:-}
-    ports: ["8080:8080"]
+    ports: ["${API_PORT:-8080}:8080"]
     depends_on:
       db:
         condition: service_healthy

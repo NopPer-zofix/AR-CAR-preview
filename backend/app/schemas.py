@@ -29,6 +29,18 @@ class RequestModel(ApiModel):
     model_config = ConfigDict(extra="forbid")
 
 
+class FieldError(ApiModel):
+    field: str | None
+    message: str
+
+
+class ErrorBody(ApiModel):
+    """Every error has this shape. Only invalid requests (422) list the fields."""
+
+    detail: str
+    errors: list[FieldError] = []
+
+
 class BodyType(StrEnum):
     SEDAN = "sedan"
     HATCHBACK = "hatchback"

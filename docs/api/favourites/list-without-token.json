@@ -1,0 +1,14 @@
+{
+  "request": {
+    "method": "GET",
+    "path": "/api/v1/me/favourites",
+    "auth": false,
+    "body": null
+  },
+  "response": {
+    "status": 401,
+    "body": {
+      "detail": "Missing access token"
+    }
+  }
+}

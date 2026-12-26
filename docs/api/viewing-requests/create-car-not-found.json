@@ -1,0 +1,18 @@
+{
+  "request": {
+    "method": "POST",
+    "path": "/api/v1/viewing-requests",
+    "auth": true,
+    "body": {
+      "carId": "00000000-0000-4000-9000-999999999999",
+      "preferredTime": "2099-01-15T10:00:00Z",
+      "message": "Can I see it on Thursday?"
+    }
+  },
+  "response": {
+    "status": 404,
+    "body": {
+      "detail": "Car not found"
+    }
+  }
+}

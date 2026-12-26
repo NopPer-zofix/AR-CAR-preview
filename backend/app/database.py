@@ -9,7 +9,8 @@ from psycopg_pool import ConnectionPool
 
 def create_pool() -> ConnectionPool:
     return ConnectionPool(
-        kwargs={"row_factory": dict_row, "connect_timeout": 3},
+        # UTC keeps "+02:00" out of timestamps; a client that puts one in a URL would send the plus as a space.
+        kwargs={"row_factory": dict_row, "connect_timeout": 3, "options": "-c timezone=UTC"},
         min_size=1,
         max_size=10,
         timeout=3,

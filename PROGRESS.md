@@ -1,6 +1,6 @@
 # Progress
 
-Tracks the phases in [the roadmap](DriveView_AR_Android_roadmap.pdf). Last updated: 2026-12-22.
+Tracks the phases in [the roadmap](DriveView_AR_Android_roadmap.pdf). Last updated: 2026-12-26.
 
 | Phase | Status |
 | --- | --- |
@@ -26,7 +26,9 @@ Tracks the phases in [the roadmap](DriveView_AR_Android_roadmap.pdf). Last updat
 - [x] Version catalog
 - [x] `docker compose up` starts the database, migrations and API
 - [x] CI workflow and pull request template written
-- [ ] First commit pushed and CI green on GitHub
+- [x] First commit pushed and CI green on GitHub
+- [x] Backend setup, clean reset and toolchain written in the README
+- [ ] Clean database reset tried once from the README
 - [ ] Google sign-in client IDs
 - [ ] ARCore phone confirmed
 
@@ -46,9 +48,12 @@ Tracks the phases in [the roadmap](DriveView_AR_Android_roadmap.pdf). Last updat
 - [x] Car search, count, price histogram and details
 - [x] Favourites, price alerts and viewing requests
 - [x] Model and image serving, with placeholder files
-- [x] 59 tests pass locally against PostgreSQL
+- [x] One JSON error format and request logging
+- [x] Cache headers on models and images
+- [x] Main queries checked with EXPLAIN on 200,000 cars; index added for the newest-first sort
 - [ ] Google sign-in tested with a real client ID
-- [ ] Backend tests green in CI
+- [x] Backend tests green in CI
+- [x] Example requests and responses in `docs/api`, checked by a test
 
 ## Phase 3. Accounts and discovery
 

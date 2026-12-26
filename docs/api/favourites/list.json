@@ -1,0 +1,28 @@
+{
+  "request": {
+    "method": "GET",
+    "path": "/api/v1/me/favourites",
+    "auth": true,
+    "body": null
+  },
+  "response": {
+    "status": 200,
+    "body": [
+      {
+        "id": "00000000-0000-4000-9000-000000000007",
+        "make": "BMW",
+        "model": "320i",
+        "year": 2020,
+        "price": 27900,
+        "marketPrice": 31500,
+        "mileageKm": 56000,
+        "fuel": "petrol",
+        "gearbox": "automatic",
+        "bodyType": "sedan",
+        "location": "Limassol",
+        "imageUrl": "images/sedan.png",
+        "modelUrl": "models/sedan.glb"
+      }
+    ]
+  }
+}
