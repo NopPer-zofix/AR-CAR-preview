@@ -3,10 +3,13 @@ package com.driveview.ar.feature.search
 import androidx.annotation.StringRes
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.FlowRow
+import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
+import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
@@ -18,7 +21,12 @@ import com.driveview.ar.core.designsystem.ScreenLayout
 import com.driveview.ar.core.designsystem.SecondaryButton
 
 @Composable
-fun SearchScreen(onShowCars: () -> Unit, onScan: () -> Unit, viewModel: SearchViewModel = hiltViewModel()) {
+fun SearchScreen(
+    onShowCars: () -> Unit,
+    onScan: () -> Unit,
+    onSignOut: () -> Unit,
+    viewModel: SearchViewModel = hiltViewModel()
+) {
     val state by viewModel.uiState.collectAsStateWithLifecycle()
 
     ScreenLayout(stringResource(R.string.search_title)) {
@@ -34,6 +42,7 @@ fun SearchScreen(onShowCars: () -> Unit, onScan: () -> Unit, viewModel: SearchVi
         }
         PrimaryButton(stringResource(R.string.search_show_cars), onShowCars)
         SecondaryButton(stringResource(R.string.search_scan), onScan)
+        TextButton(onSignOut, Modifier.fillMaxWidth()) { Text(stringResource(R.string.sign_out)) }
     }
 }
 

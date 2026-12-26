@@ -34,15 +34,15 @@ private val ControlShape = RoundedCornerShape(16.dp)
 private val ControlHeight = 56.dp
 
 @Composable
-fun PrimaryButton(text: String, onClick: () -> Unit, modifier: Modifier = Modifier) {
-    Button(onClick, modifier.fillMaxWidth().heightIn(min = ControlHeight), shape = ControlShape) {
+fun PrimaryButton(text: String, onClick: () -> Unit, modifier: Modifier = Modifier, enabled: Boolean = true) {
+    Button(onClick, modifier.fillMaxWidth().heightIn(min = ControlHeight), enabled, ControlShape) {
         Text(text)
     }
 }
 
 @Composable
-fun SecondaryButton(text: String, onClick: () -> Unit, modifier: Modifier = Modifier) {
-    OutlinedButton(onClick, modifier.fillMaxWidth().heightIn(min = ControlHeight), shape = ControlShape) {
+fun SecondaryButton(text: String, onClick: () -> Unit, modifier: Modifier = Modifier, enabled: Boolean = true) {
+    OutlinedButton(onClick, modifier.fillMaxWidth().heightIn(min = ControlHeight), enabled, ControlShape) {
         Text(text)
     }
 }

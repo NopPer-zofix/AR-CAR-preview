@@ -8,6 +8,18 @@ plugins {
     alias(libs.plugins.detekt)
 }
 
+// The app shares the backend's settings file. Only the values below are read; none is a secret.
+val dotEnv = providers.fileContents(rootProject.layout.projectDirectory.file(".env")).asText.getOrElse("")
+
+fun envValue(name: String): String? = dotEnv.lineSequence()
+    .firstOrNull { it.startsWith("$name=") }
+    ?.substringAfter("=")
+    ?.trim()
+    ?.ifEmpty { null }
+
+// 10.0.2.2 is this PC as seen from the emulator. For a real phone, set APP_API_URL in .env.
+val apiBaseUrl = envValue("APP_API_URL") ?: "http://10.0.2.2:${envValue("API_PORT") ?: "8080"}/api/v1/"
+
 android {
     namespace = "com.driveview.ar"
     compileSdk { version = release(37) }
@@ -18,10 +30,13 @@ android {
         targetSdk = 37
         versionCode = 1
         versionName = "0.1"
+        buildConfigField("String", "API_BASE_URL", "\"$apiBaseUrl\"")
+        buildConfigField("String", "GOOGLE_WEB_CLIENT_ID", "\"${envValue("GOOGLE_CLIENT_ID").orEmpty()}\"")
     }
 
     buildFeatures {
         compose = true
+        buildConfig = true
     }
 }
 
@@ -40,9 +55,18 @@ dependencies {
     implementation(libs.navigation3.runtime)
     implementation(libs.navigation3.ui)
     implementation(libs.kotlinx.serialization.json)
+    implementation(libs.retrofit)
+    implementation(libs.retrofit.serialization)
+    implementation(libs.okhttp)
+    implementation(libs.datastore.preferences)
+    implementation(libs.credentials)
+    implementation(libs.credentials.play)
+    implementation(libs.googleid)
     implementation(libs.hilt.android)
     implementation(libs.hilt.lifecycle.viewmodel.compose)
     ksp(libs.hilt.compiler)
 
     testImplementation(libs.junit)
+    testImplementation(libs.coroutines.test)
+    testImplementation(libs.okhttp.mockwebserver)
 }

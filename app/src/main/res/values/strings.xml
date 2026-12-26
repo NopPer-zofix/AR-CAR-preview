@@ -10,6 +10,27 @@
     <string name="login_title">Welcome back</string>
     <string name="login_tagline">Find a car and see it in your space.</string>
     <string name="login_sign_in">Sign in</string>
+    <string name="login_google">Continue with Google</string>
+    <string name="login_to_sign_up">New here? Sign up</string>
+    <string name="login_name">Name</string>
+    <string name="login_name_invalid">Enter your name, up to 80 characters.</string>
+    <string name="login_email">Email</string>
+    <string name="login_email_invalid">Enter a valid email address.</string>
+    <string name="login_password">Password</string>
+    <string name="login_password_invalid">Enter your password.</string>
+    <string name="sign_up_title">Create your account</string>
+    <string name="sign_up_submit">Sign up</string>
+    <string name="sign_up_to_login">Already have an account? Sign in</string>
+    <string name="sign_up_password_invalid">Use 8 to 128 characters.</string>
+    <string name="sign_out">Sign out</string>
+
+    <string name="error_wrong_credentials">Wrong email or password.</string>
+    <string name="error_email_taken">This email already has an account. Sign in instead.</string>
+    <string name="error_email_has_password">This email already has a password. Sign in with it instead of Google.</string>
+    <string name="error_too_many_attempts">Too many failed attempts. Try again in 15 minutes.</string>
+    <string name="error_google">Google sign-in did not work. Try again or use your email.</string>
+    <string name="error_offline">Cannot reach the server. Check your connection and try again.</string>
+    <string name="error_unexpected">Something went wrong. Try again.</string>
 
     <string name="search_title">Marketplace search</string>
     <string name="search_body_type">Body type</string>
