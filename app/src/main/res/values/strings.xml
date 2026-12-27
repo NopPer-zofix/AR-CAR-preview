@@ -60,9 +60,25 @@
     <string name="fuel_electric">Electric</string>
 
     <string name="listings_title">Available listings</string>
-    <string name="listings_sample_car">Sample car</string>
-    <string name="listings_sample_details">2021 · 38,000 km · Hybrid</string>
-    <string name="listings_sample_price">€14,900</string>
+    <plurals name="listings_count">
+        <item quantity="one">%1$,d car · %2$s</item>
+        <item quantity="other">%1$,d cars · %2$s</item>
+    </plurals>
+    <string name="listings_loading">Loading cars</string>
+    <string name="listings_empty">No cars match your filters.</string>
+    <string name="listings_cached">Cannot reach the server. These cars are from your last search and may not match your filters.</string>
+    <string name="listings_sort_and_filter">Sort and filter</string>
+    <string name="listings_sort">Sort by</string>
+    <string name="listings_change_filters">Change filters</string>
+    <string name="sort_newest">Newest first</string>
+    <string name="sort_price_asc">Lowest price</string>
+    <string name="sort_price_desc">Highest price</string>
+    <string name="sort_mileage">Lowest mileage</string>
+    <string name="sort_year">Latest model year</string>
+    <string name="price">€%1$s</string>
+    <string name="price_great">Great price</string>
+    <string name="price_good">Good price</string>
+    <string name="mileage">%1$s km</string>
     <string name="ar_badge">AR</string>
 
     <string name="car_title">Car page</string>

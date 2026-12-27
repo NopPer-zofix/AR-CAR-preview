@@ -3,8 +3,11 @@ package com.driveview.ar.feature.listings.data
 import com.driveview.ar.core.network.ApiResult
 import com.driveview.ar.core.network.apiCall
 import com.driveview.ar.core.network.map
+import com.driveview.ar.feature.listings.domain.Car
+import com.driveview.ar.feature.listings.domain.CarPage
 import com.driveview.ar.feature.listings.domain.CarRepository
 import com.driveview.ar.feature.search.domain.PriceHistogram
+import com.driveview.ar.feature.search.domain.SavedSearch
 import com.driveview.ar.feature.search.domain.SearchFilters
 import dagger.Binds
 import dagger.Module
@@ -16,7 +19,21 @@ import javax.inject.Singleton
 import retrofit2.Retrofit
 import retrofit2.create
 
-class CarRepositoryImpl @Inject constructor(private val api: CarApi) : CarRepository {
+class CarRepositoryImpl @Inject constructor(private val api: CarApi, private val dao: CarDao) : CarRepository {
+    override suspend fun search(search: SavedSearch, page: Int): ApiResult<CarPage> {
+        val filters = search.filters
+        val paging = mapOf("sort" to search.sort.apiName, "page" to page.toString())
+        return apiCall { api.search(filters.bodyTypeNames(), filters.fuelNames(), filters.singleValues() + paging) }
+            .map { answer ->
+                val firstPosition = (page - 1) * answer.pageSize
+                val cars = answer.items.mapIndexed { index, car -> car.toEntity(firstPosition + index) }
+                if (page == 1) dao.replaceAll(cars) else dao.add(cars)
+                CarPage(cars.map { it.toCar() }, answer.total, hasMore = page * answer.pageSize < answer.total)
+            }
+    }
+
+    override suspend fun cachedCars(): List<Car> = dao.getAll().map { it.toCar() }
+
     override suspend fun count(filters: SearchFilters): ApiResult<Int> =
         apiCall { api.count(filters.bodyTypeNames(), filters.fuelNames(), filters.singleValues()) }.map { it.count }
 

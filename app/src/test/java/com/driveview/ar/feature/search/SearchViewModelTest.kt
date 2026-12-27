@@ -1,7 +1,7 @@
 package com.driveview.ar.feature.search
 
-import androidx.lifecycle.SavedStateHandle
 import com.driveview.ar.core.network.ApiResult
+import com.driveview.ar.feature.listings.domain.Car
 import com.driveview.ar.feature.listings.domain.CarRepository
 import com.driveview.ar.feature.search.domain.BodyType
 import com.driveview.ar.feature.search.domain.Fuel
@@ -9,6 +9,7 @@ import com.driveview.ar.feature.search.domain.GetLocationsUseCase
 import com.driveview.ar.feature.search.domain.ObserveMatchCountUseCase
 import com.driveview.ar.feature.search.domain.ObservePriceHistogramUseCase
 import com.driveview.ar.feature.search.domain.PriceHistogram
+import com.driveview.ar.feature.search.domain.SavedSearch
 import com.driveview.ar.feature.search.domain.SearchFilters
 import com.driveview.ar.feature.search.presentation.SearchViewModel
 import com.driveview.ar.feature.search.presentation.isSelected
@@ -33,7 +34,7 @@ import org.junit.Test
 class SearchViewModelTest {
     private val dispatcher = StandardTestDispatcher()
     private val repository = FakeCarRepository()
-    private val savedState = SavedStateHandle()
+    private val savedSearch = InMemorySavedSearch()
 
     @Before
     fun setMain() = Dispatchers.setMain(dispatcher)
@@ -50,7 +51,7 @@ class SearchViewModelTest {
     }
 
     private fun createViewModel() = SearchViewModel(
-        savedState,
+        savedSearch,
         ObserveMatchCountUseCase(repository),
         ObservePriceHistogramUseCase(repository),
         GetLocationsUseCase(repository)
@@ -122,16 +123,24 @@ class SearchViewModelTest {
     }
 
     @Test
-    fun `filters survive process death and can be cleared`() = search { viewModel ->
+    fun `filters survive closing the app and can be cleared`() = search { viewModel ->
         viewModel.onLocationToggle("Nicosia")
         viewModel.onArOnlyChange(true)
         val filters = SearchFilters(location = "Nicosia", arOnly = true)
-        assertEquals(filters, createViewModel().uiState.value.filters)
+        advanceUntilIdle()
+        assertEquals(filters, filtersAfterRestart())
 
         viewModel.onLocationToggle("Nicosia")
         assertEquals(null, viewModel.uiState.value.filters.location)
         viewModel.onClear()
-        assertEquals(SearchFilters(), createViewModel().uiState.value.filters)
+        advanceUntilIdle()
+        assertEquals(SearchFilters(), filtersAfterRestart())
+    }
+
+    private fun TestScope.filtersAfterRestart(): SearchFilters {
+        val viewModel = createViewModel()
+        advanceUntilIdle()
+        return viewModel.uiState.value.filters
     }
 
     @Test
@@ -175,6 +184,10 @@ private class FakeCarRepository : CarRepository {
         charted += filters
         return ApiResult.Success(histogram)
     }
+
+    override suspend fun search(search: SavedSearch, page: Int) = ApiResult.Unreachable
+
+    override suspend fun cachedCars() = emptyList<Car>()
 
     override suspend fun locations() = ApiResult.Success(listOf("Larnaca", "Nicosia"))
 }

@@ -19,7 +19,7 @@ import com.driveview.ar.feature.ar.ArScreen
 import com.driveview.ar.feature.auth.presentation.AuthGateViewModel
 import com.driveview.ar.feature.auth.presentation.LoginScreen
 import com.driveview.ar.feature.cardetail.CarDetailScreen
-import com.driveview.ar.feature.listings.ListingsScreen
+import com.driveview.ar.feature.listings.presentation.ListingsScreen
 import com.driveview.ar.feature.recognition.RecognitionScreen
 import com.driveview.ar.feature.search.presentation.SearchScreen
 
@@ -60,7 +60,10 @@ private fun AppNavDisplay(onSignOut: () -> Unit) {
                     )
                 }
                 entry<Listings> {
-                    ListingsScreen(onOpenCar = { backStack.open(CarDetail(it)) })
+                    ListingsScreen(
+                        onOpenCar = { backStack.open(CarDetail(it)) },
+                        onEditFilters = { backStack.openTab(Search) }
+                    )
                 }
                 entry<CarDetail> { route ->
                     CarDetailScreen(

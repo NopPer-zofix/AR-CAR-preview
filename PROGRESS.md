@@ -1,13 +1,13 @@
 # Progress
 
-Tracks the phases in [the roadmap](DriveView_AR_Android_roadmap.pdf). Last updated: 2026-12-26.
+Tracks the phases in [the roadmap](DriveView_AR_Android_roadmap.pdf). Last updated: 2026-12-27.
 
 | Phase | Status |
 | --- | --- |
 | 0. Foundations | Code done, gate open |
 | 1. Skeleton and design system | Code done, gate open |
 | 2. Backend and database | Code done, gate open |
-| 3. Accounts and discovery | In progress |
+| 3. Accounts and discovery | Done |
 | 4. Car page and price intelligence | Not started |
 | 5. AR preview | Not started |
 | 6. Car recognition | Not started |
@@ -63,8 +63,10 @@ Tracks the phases in [the roadmap](DriveView_AR_Android_roadmap.pdf). Last updat
 - [x] Sign-up and sign-in checked on the emulator against the real API
 - [x] Search filters, live match count and price histogram (FR2)
 - [x] Search screen checked on a device
-- [ ] Listings from the API with sorting and paging (FR3)
-- [ ] Offline cache with Room
+- [x] Listings from the API with photos, badges, sorting and paging (FR3)
+- [x] Offline cache and saved filters with Room
+- [x] Tests for the database, repository, ViewModels and listings screen
+- [x] Acceptance check on a device: filters kept, offline start, sorting and paging
 
 ## Phase 4. Car page and price intelligence
 

@@ -1,6 +1,5 @@
 package com.driveview.ar.feature.search.presentation
 
-import androidx.lifecycle.SavedStateHandle
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.driveview.ar.core.network.ApiResult
@@ -9,10 +8,12 @@ import com.driveview.ar.feature.search.domain.Fuel
 import com.driveview.ar.feature.search.domain.GetLocationsUseCase
 import com.driveview.ar.feature.search.domain.ObserveMatchCountUseCase
 import com.driveview.ar.feature.search.domain.ObservePriceHistogramUseCase
+import com.driveview.ar.feature.search.domain.SavedSearchRepository
 import com.driveview.ar.feature.search.domain.SearchFilters
 import dagger.hilt.android.lifecycle.HiltViewModel
 import javax.inject.Inject
 import kotlin.math.roundToInt
+import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
@@ -20,28 +21,36 @@ import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.collectLatest
 import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.distinctUntilChanged
+import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
-import kotlinx.serialization.json.Json
 
-private const val FILTERS_KEY = "filters"
 private const val PRICE_STEP = 100
 
 @HiltViewModel
 class SearchViewModel @Inject constructor(
-    private val savedState: SavedStateHandle,
-    observeMatchCount: ObserveMatchCountUseCase,
-    observePriceHistogram: ObservePriceHistogramUseCase,
+    private val savedSearch: SavedSearchRepository,
+    private val observeMatchCount: ObserveMatchCountUseCase,
+    private val observePriceHistogram: ObservePriceHistogramUseCase,
     private val getLocations: GetLocationsUseCase
 ) : ViewModel() {
-    private val _uiState = MutableStateFlow(SearchUiState(filters = restoreFilters()))
+    private val _uiState = MutableStateFlow(SearchUiState())
     val uiState: StateFlow<SearchUiState> = _uiState.asStateFlow()
 
     private val attempt = MutableStateFlow(0)
 
     init {
         viewModelScope.launch {
+            val filters = savedSearch.search.first().filters
+            _uiState.update { it.copy(filters = filters) }
+            launch { uiState.map { it.filters }.distinctUntilChanged().collect(savedSearch::saveFilters) }
+            loadAnswers()
+        }
+    }
+
+    private fun CoroutineScope.loadAnswers() {
+        launch {
             observeMatchCount(filtersToLoad { it }).collect { result ->
                 _uiState.update {
                     val count = (result as? ApiResult.Success)?.value
@@ -49,13 +58,13 @@ class SearchViewModel @Inject constructor(
                 }
             }
         }
-        viewModelScope.launch {
+        launch {
             // Moving the price slider does not change the chart, so it must not load it again.
             observePriceHistogram(filtersToLoad { it.copy(priceMin = null, priceMax = null) }).collect { result ->
                 if (result is ApiResult.Success) _uiState.update { it.copy(histogram = result.value) }
             }
         }
-        viewModelScope.launch {
+        launch {
             attempt.collectLatest {
                 val result = getLocations()
                 if (result is ApiResult.Success) _uiState.update { it.copy(locations = result.value) }
@@ -96,13 +105,8 @@ class SearchViewModel @Inject constructor(
         val old = uiState.value.filters
         val new = change(old)
         if (new == old) return
-        savedState[FILTERS_KEY] = Json.encodeToString(SearchFilters.serializer(), new)
         _uiState.update { it.copy(filters = new, isLoading = true) }
     }
-
-    private fun restoreFilters(): SearchFilters = savedState.get<String>(FILTERS_KEY)
-        ?.let { Json.decodeFromString(SearchFilters.serializer(), it) }
-        ?: SearchFilters()
 
     private fun filtersToLoad(relevant: (SearchFilters) -> SearchFilters): Flow<SearchFilters> =
         combine(uiState.map { relevant(it.filters) }.distinctUntilChanged(), attempt) { filters, _ -> filters }

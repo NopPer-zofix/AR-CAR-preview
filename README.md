@@ -65,6 +65,18 @@ client ID. It must be the Web one. Restart the backend and rebuild the app after
 If Google's window closes by itself, check the SHA-1 and package name of the Android client ID. Logcat shows the reason
 under `GoogleSignIn`.
 
+### How search and listings share data
+
+- `SavedSearchRepository` keeps the last filters and sort order in Room. The search screen writes the filters, the
+  listings screen writes the order, and both stay when the app is closed.
+- `CarRepository.search` loads one page from the API and keeps it in Room. When the API cannot be reached, the listings
+  show those cars with an explanation.
+- The database holds only copies. After changing a table, raise the version in `AppDatabase`. The old data is then
+  dropped, so no migration is needed.
+- `GetPriceVerdictUseCase` decides between "Great price" (10 percent or more below the market) and "Good price" (3
+  percent or more).
+- Database and screen tests run without a device, with Robolectric. Their first run downloads about 200 MB.
+
 ## Test the backend
 
 You need Python 3.13, and Docker running, because the tests start their own PostgreSQL.

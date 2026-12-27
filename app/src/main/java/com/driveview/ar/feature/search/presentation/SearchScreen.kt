@@ -152,21 +152,3 @@ private fun ShowCarsButton(state: SearchUiState, onClick: () -> Unit) {
     }
     PrimaryButton(text, onClick, enabled = !state.hasNoMatch)
 }
-
-@get:StringRes
-private val BodyType.label: Int
-    get() = when (this) {
-        BodyType.SEDAN -> R.string.body_sedan
-        BodyType.HATCHBACK -> R.string.body_hatchback
-        BodyType.SUV -> R.string.body_suv
-        BodyType.ESTATE -> R.string.body_estate
-    }
-
-@get:StringRes
-private val Fuel.label: Int
-    get() = when (this) {
-        Fuel.PETROL -> R.string.fuel_petrol
-        Fuel.DIESEL -> R.string.fuel_diesel
-        Fuel.HYBRID -> R.string.fuel_hybrid
-        Fuel.ELECTRIC -> R.string.fuel_electric
-    }
