@@ -15,8 +15,8 @@ import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import com.driveview.ar.R
+import com.driveview.ar.core.designsystem.formatNumber
 import com.driveview.ar.feature.search.domain.PriceHistogram
-import java.text.NumberFormat
 
 private const val BAR_FILL = 0.8f
 
@@ -70,5 +70,3 @@ internal fun PriceHistogram.isSelected(bucket: Int, prices: IntRange): Boolean {
     val middle = min + width * (bucket + 1 / 2f)
     return middle >= prices.first && middle <= prices.last
 }
-
-private fun formatNumber(number: Int): String = NumberFormat.getIntegerInstance().format(number)

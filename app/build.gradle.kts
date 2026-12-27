@@ -38,6 +38,9 @@ android {
         compose = true
         buildConfig = true
     }
+
+    // Robolectric needs the resources to draw screens in unit tests.
+    testOptions.unitTests.isIncludeAndroidResources = true
 }
 
 detekt {
@@ -59,6 +62,11 @@ dependencies {
     implementation(libs.retrofit.serialization)
     implementation(libs.okhttp)
     implementation(libs.datastore.preferences)
+    implementation(libs.room.runtime)
+    ksp(libs.room.compiler)
+    implementation(libs.sqlite.framework)
+    implementation(libs.coil.compose)
+    implementation(libs.coil.okhttp)
     implementation(libs.credentials)
     implementation(libs.credentials.play)
     implementation(libs.googleid)
@@ -66,6 +74,9 @@ dependencies {
     implementation(libs.hilt.lifecycle.viewmodel.compose)
     ksp(libs.hilt.compiler)
 
+    debugImplementation(libs.compose.ui.test.manifest)
+    testImplementation(libs.compose.ui.test.junit4)
+    testImplementation(libs.robolectric)
     testImplementation(libs.junit)
     testImplementation(libs.coroutines.test)
     testImplementation(libs.okhttp.mockwebserver)
