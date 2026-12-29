@@ -18,7 +18,7 @@ import androidx.navigation3.ui.NavDisplay
 import com.driveview.ar.feature.ar.ArScreen
 import com.driveview.ar.feature.auth.presentation.AuthGateViewModel
 import com.driveview.ar.feature.auth.presentation.LoginScreen
-import com.driveview.ar.feature.cardetail.CarDetailScreen
+import com.driveview.ar.feature.cardetail.presentation.CarDetailScreen
 import com.driveview.ar.feature.listings.presentation.ListingsScreen
 import com.driveview.ar.feature.recognition.RecognitionScreen
 import com.driveview.ar.feature.search.presentation.SearchScreen
@@ -67,6 +67,7 @@ private fun AppNavDisplay(onSignOut: () -> Unit) {
                 }
                 entry<CarDetail> { route ->
                     CarDetailScreen(
+                        carId = route.id,
                         onBack = { backStack.close(route) },
                         onViewInAr = { backStack.open(ArPreview(route.id)) }
                     )

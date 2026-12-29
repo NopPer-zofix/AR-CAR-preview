@@ -25,7 +25,7 @@ import com.driveview.ar.feature.listings.domain.Car
 import com.driveview.ar.feature.listings.domain.PriceVerdict
 import com.driveview.ar.feature.search.presentation.label
 
-private const val PHOTO_RATIO = 16 / 9f
+internal const val PHOTO_RATIO = 16 / 9f
 
 @Composable
 fun CarCard(car: Car, verdict: PriceVerdict?, onClick: () -> Unit, modifier: Modifier = Modifier) {
@@ -61,7 +61,7 @@ fun CarCard(car: Car, verdict: PriceVerdict?, onClick: () -> Unit, modifier: Mod
 }
 
 @Composable
-private fun PriceBadge(verdict: PriceVerdict) = when (verdict) {
+internal fun PriceBadge(verdict: PriceVerdict) = when (verdict) {
     PriceVerdict.GREAT -> Badge(stringResource(R.string.price_great), MaterialTheme.colorScheme.tertiary)
     PriceVerdict.GOOD -> Badge(stringResource(R.string.price_good), MaterialTheme.colorScheme.primaryContainer)
 }

@@ -73,6 +73,9 @@ under `GoogleSignIn`.
   show those cars with an explanation.
 - The database holds only copies. After changing a table, raise the version in `AppDatabase`. The old data is then
   dropped, so no migration is needed.
+- The last 50 opened car pages are kept too and shown when the API cannot be reached. A car that the API no longer has is
+  removed.
+- Favourites are never kept on the phone, so they cannot leak to the next user who signs in.
 - `GetPriceVerdictUseCase` decides between "Great price" (10 percent or more below the market) and "Good price" (3
   percent or more).
 - Database and screen tests run without a device, with Robolectric. Their first run downloads about 200 MB.

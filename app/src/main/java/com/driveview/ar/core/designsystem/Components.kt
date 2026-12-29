@@ -1,8 +1,10 @@
 package com.driveview.ar.core.designsystem
 
+import androidx.annotation.StringRes
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ColumnScope
+import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.heightIn
@@ -14,6 +16,7 @@ import androidx.compose.material3.Button
 import androidx.compose.material3.FilterChip
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
+import androidx.compose.material3.LinearProgressIndicator
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Surface
@@ -23,7 +26,10 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.LiveRegionMode
+import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.heading
+import androidx.compose.ui.semantics.liveRegion
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.dp
 import com.driveview.ar.R
@@ -62,10 +68,29 @@ fun Badge(text: String, color: Color, modifier: Modifier = Modifier) {
 }
 
 @Composable
+fun SectionTitle(@StringRes title: Int) {
+    Text(stringResource(title), Modifier.semantics { heading() }, style = MaterialTheme.typography.titleMedium)
+}
+
+@Composable
+fun Loading(description: String) {
+    LinearProgressIndicator(Modifier.fillMaxWidth().semantics { contentDescription = description })
+}
+
+@Composable
+fun Problem(text: String, onRetry: () -> Unit) {
+    Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+        Text(text, Modifier.semantics { liveRegion = LiveRegionMode.Polite })
+        SecondaryButton(stringResource(R.string.retry), onRetry)
+    }
+}
+
+@Composable
 fun ScreenLayout(
     title: String,
     modifier: Modifier = Modifier,
     onBack: (() -> Unit)? = null,
+    actions: @Composable () -> Unit = {},
     content: @Composable ColumnScope.() -> Unit
 ) {
     Column(
@@ -73,8 +98,11 @@ fun ScreenLayout(
         verticalArrangement = Arrangement.spacedBy(16.dp)
     ) {
         if (onBack != null) {
-            IconButton(onBack) {
-                Icon(painterResource(R.drawable.ic_back), stringResource(R.string.back))
+            Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) {
+                IconButton(onBack) {
+                    Icon(painterResource(R.drawable.ic_back), stringResource(R.string.back))
+                }
+                actions()
             }
         }
         Text(title, Modifier.semantics { heading() }, style = MaterialTheme.typography.headlineMedium)

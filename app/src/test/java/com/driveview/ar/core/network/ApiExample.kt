@@ -3,6 +3,7 @@ package com.driveview.ar.core.network
 import java.io.File
 import kotlinx.serialization.json.Json
 import kotlinx.serialization.json.JsonElement
+import kotlinx.serialization.json.JsonNull
 import kotlinx.serialization.json.int
 import kotlinx.serialization.json.jsonObject
 import kotlinx.serialization.json.jsonPrimitive
@@ -20,6 +21,7 @@ class ApiExample(name: String) {
 
     fun toMockResponse() = MockResponse(
         code = response.getValue("status").jsonPrimitive.int,
-        body = response.getValue("body").toString()
+        // An answer without content, such as 204, must not have a body at all.
+        body = response.getValue("body").takeIf { it != JsonNull }?.toString().orEmpty()
     )
 }
