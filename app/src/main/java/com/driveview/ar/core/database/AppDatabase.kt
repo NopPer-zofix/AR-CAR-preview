@@ -5,6 +5,8 @@ import androidx.room3.Database
 import androidx.room3.Room
 import androidx.room3.RoomDatabase
 import androidx.sqlite.driver.AndroidSQLiteDriver
+import com.driveview.ar.feature.cardetail.data.ViewedCar
+import com.driveview.ar.feature.cardetail.data.ViewedCarDao
 import com.driveview.ar.feature.listings.data.CarDao
 import com.driveview.ar.feature.listings.data.CarEntity
 import com.driveview.ar.feature.search.data.SavedValue
@@ -17,11 +19,13 @@ import dagger.hilt.components.SingletonComponent
 import javax.inject.Singleton
 
 /** Holds only copies and conveniences, so it may be emptied at any time. Raise the version after changing a table. */
-@Database(entities = [CarEntity::class, SavedValue::class], version = 1, exportSchema = false)
+@Database(entities = [CarEntity::class, SavedValue::class, ViewedCar::class], version = 2, exportSchema = false)
 abstract class AppDatabase : RoomDatabase() {
     abstract fun carDao(): CarDao
 
     abstract fun savedValueDao(): SavedValueDao
+
+    abstract fun viewedCarDao(): ViewedCarDao
 }
 
 @Module
@@ -40,4 +44,7 @@ object DatabaseModule {
 
     @Provides
     fun savedValueDao(database: AppDatabase): SavedValueDao = database.savedValueDao()
+
+    @Provides
+    fun viewedCarDao(database: AppDatabase): ViewedCarDao = database.viewedCarDao()
 }

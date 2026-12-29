@@ -5,25 +5,30 @@ import com.driveview.ar.core.network.ApiExample
 import com.driveview.ar.core.network.ApiResult
 import com.driveview.ar.core.network.apiRetrofit
 import com.driveview.ar.feature.cardetail.data.CarDetailsRepositoryImpl
+import com.driveview.ar.feature.cardetail.data.ViewedCar
+import com.driveview.ar.feature.cardetail.data.ViewedCarDao
 import com.driveview.ar.feature.cardetail.domain.CarDetails
 import com.driveview.ar.feature.cardetail.domain.Dealer
 import com.driveview.ar.feature.cardetail.domain.Gearbox
 import com.driveview.ar.feature.search.domain.BodyType
 import com.driveview.ar.feature.search.domain.Fuel
 import kotlinx.coroutines.test.runTest
+import mockwebserver3.MockResponse
 import mockwebserver3.MockWebServer
 import okhttp3.OkHttpClient
 import org.junit.After
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
+import org.junit.Assert.assertNull
 import org.junit.Before
 import org.junit.Test
 import retrofit2.create
 
 class CarDetailsRepositoryTest {
     private val server = MockWebServer()
+    private val dao = InMemoryViewedCarDao()
     private val repository by lazy {
-        CarDetailsRepositoryImpl(apiRetrofit(server.url("/api/v1/").toString(), OkHttpClient()).create())
+        CarDetailsRepositoryImpl(apiRetrofit(server.url("/api/v1/").toString(), OkHttpClient()).create(), dao)
     }
 
     @Before
@@ -74,4 +79,41 @@ class CarDetailsRepositoryTest {
         assertFalse((repository.find("5") as ApiResult.Success).value.hasAr)
         assertEquals(ApiResult.Rejected(status = 404), repository.find("6"))
     }
+
+    @Test
+    fun `a viewed car is kept until the API says it is gone`() = runTest {
+        server.enqueue(ApiExample("cars/detail").toMockResponse())
+        server.enqueue(MockResponse(code = 500))
+        server.enqueue(ApiExample("cars/detail-not-found").toMockResponse())
+        assertNull(repository.viewedBefore("7"))
+
+        val car = (repository.find("7") as ApiResult.Success).value
+        repository.find("7")
+        assertEquals(car, repository.viewedBefore("7"))
+
+        repository.find("7")
+        assertNull(repository.viewedBefore("7"))
+    }
+
+    @Test
+    fun `a kept page that can no longer be read is ignored`() = runTest {
+        dao.save(ViewedCar("7", "{}", viewedAtMillis = 0))
+        assertNull(repository.viewedBefore("7"))
+    }
+}
+
+private class InMemoryViewedCarDao : ViewedCarDao {
+    private val cars = mutableMapOf<String, ViewedCar>()
+
+    override suspend fun find(id: String) = cars[id]
+
+    override suspend fun save(car: ViewedCar) {
+        cars[car.id] = car
+    }
+
+    override suspend fun delete(id: String) {
+        cars.remove(id)
+    }
+
+    override suspend fun keepLatest(count: Int) = Unit
 }

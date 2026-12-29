@@ -6,13 +6,18 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.HorizontalDivider
+import androidx.compose.material3.Icon
+import androidx.compose.material3.IconToggleButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.LiveRegionMode
+import androidx.compose.ui.semantics.liveRegion
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
@@ -44,39 +49,78 @@ fun CarDetailScreen(
         hiltViewModel<CarDetailViewModel, CarDetailViewModel.Factory>(creationCallback = { it.create(carId) })
 ) {
     val state by viewModel.uiState.collectAsStateWithLifecycle()
-    CarDetailContent(state, onBack, onViewInAr, viewModel::onRetry)
+    CarDetailContent(
+        state,
+        CarDetailActions(
+            onBack = onBack,
+            onViewInAr = onViewInAr,
+            onRetry = viewModel::onRetry,
+            onFavouriteToggle = viewModel::onFavouriteToggle
+        )
+    )
 }
 
+internal class CarDetailActions(
+    val onBack: () -> Unit,
+    val onViewInAr: () -> Unit,
+    val onRetry: () -> Unit,
+    val onFavouriteToggle: () -> Unit
+)
+
 @Composable
-internal fun CarDetailContent(
-    state: CarDetailUiState,
-    onBack: () -> Unit,
-    onViewInAr: () -> Unit,
-    onRetry: () -> Unit
-) {
-    val car = (state as? CarDetailUiState.Content)?.car
+internal fun CarDetailContent(state: CarDetailUiState, actions: CarDetailActions) {
+    val content = state as? CarDetailUiState.Content
+    val car = content?.car
     Column {
         ScreenLayout(
             title = car?.let { "${it.make} ${it.model}" } ?: stringResource(R.string.car_title),
             modifier = Modifier.weight(1f),
-            onBack = onBack
+            onBack = actions.onBack,
+            actions = { content?.isFavourite?.let { FavouriteToggle(it, actions.onFavouriteToggle) } }
         ) {
             when (state) {
                 CarDetailUiState.Loading -> Loading(stringResource(R.string.car_loading))
+
                 CarDetailUiState.NotFound -> Text(stringResource(R.string.car_not_found))
-                CarDetailUiState.Failed -> Problem(stringResource(R.string.error_offline), onRetry)
-                is CarDetailUiState.Content -> CarFacts(state.car, state.verdict)
+
+                CarDetailUiState.Failed -> Problem(stringResource(R.string.error_offline), actions.onRetry)
+
+                is CarDetailUiState.Content -> {
+                    if (state.isCached) Problem(stringResource(R.string.car_cached), actions.onRetry)
+                    if (state.hasFavouriteFailed) FavouriteError()
+                    CarFacts(state.car, state.verdict)
+                }
             }
         }
         // Stays in place while the page scrolls.
         if (car?.hasAr == true) {
             PrimaryButton(
                 stringResource(R.string.car_view_in_ar),
-                onViewInAr,
+                actions.onViewInAr,
                 Modifier.padding(horizontal = 24.dp, vertical = 12.dp)
             )
         }
     }
+}
+
+@Composable
+private fun FavouriteToggle(isFavourite: Boolean, onToggle: () -> Unit) {
+    IconToggleButton(isFavourite, onCheckedChange = { onToggle() }) {
+        // The control itself says whether it is on, so the name stays the same.
+        Icon(
+            painterResource(if (isFavourite) R.drawable.ic_favourite else R.drawable.ic_favourite_border),
+            stringResource(R.string.car_favourite)
+        )
+    }
+}
+
+@Composable
+private fun FavouriteError() {
+    Text(
+        stringResource(R.string.car_favourite_failed),
+        Modifier.semantics { liveRegion = LiveRegionMode.Polite },
+        color = MaterialTheme.colorScheme.error
+    )
 }
 
 @Composable

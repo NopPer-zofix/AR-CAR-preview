@@ -74,7 +74,10 @@ Tracks the phases in [the roadmap](DriveView_AR_Android_roadmap.pdf). Last updat
 - [x] Car page checked on a device
 - [x] Price compared with the market (FR5)
 - [ ] Price thresholds confirmed with the supervisor
-- [ ] Favourites in the app
+- [x] Favourites on the car page
+- [x] Viewed cars open without a connection
+- [x] Walk from login to car page checked on a device
+- [ ] Walk recorded for M2
 
 ## Phase 5. AR preview (FR6)
 

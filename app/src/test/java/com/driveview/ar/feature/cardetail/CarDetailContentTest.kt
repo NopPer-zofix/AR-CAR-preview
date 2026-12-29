@@ -1,6 +1,7 @@
 package com.driveview.ar.feature.cardetail
 
 import androidx.compose.ui.test.assertIsDisplayed
+import androidx.compose.ui.test.assertIsOn
 import androidx.compose.ui.test.junit4.v2.createComposeRule
 import androidx.compose.ui.test.onAllNodesWithText
 import androidx.compose.ui.test.onNodeWithContentDescription
@@ -9,6 +10,7 @@ import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performScrollTo
 import com.driveview.ar.core.designsystem.DriveViewTheme
 import com.driveview.ar.feature.cardetail.domain.CarDetails
+import com.driveview.ar.feature.cardetail.presentation.CarDetailActions
 import com.driveview.ar.feature.cardetail.presentation.CarDetailContent
 import com.driveview.ar.feature.cardetail.presentation.CarDetailUiState
 import com.driveview.ar.feature.listings.domain.PriceVerdict
@@ -29,9 +31,12 @@ class CarDetailContentTest {
         DriveViewTheme {
             CarDetailContent(
                 state,
-                onBack = { calls += "back" },
-                onViewInAr = { calls += "ar" },
-                onRetry = { calls += "retry" }
+                CarDetailActions(
+                    onBack = { calls += "back" },
+                    onViewInAr = { calls += "ar" },
+                    onRetry = { calls += "retry" },
+                    onFavouriteToggle = { calls += "favourite" }
+                )
             )
         }
     }
@@ -101,5 +106,20 @@ class CarDetailContentTest {
         assertEquals(4, countOf("Not provided"))
         assertEquals(1, countOf("€900 above the market price of €14,000"))
         assertEquals(0, countOf("View in AR"))
+    }
+
+    @Test
+    fun `a favourite has its heart switched on`() {
+        show(CarDetailUiState.Content(DEMO_CAR_DETAILS, verdict = null, isFavourite = true))
+        compose.onNodeWithContentDescription("Favourite").assertIsOn().performClick()
+        assertEquals(listOf("favourite"), calls)
+    }
+
+    @Test
+    fun `a car kept from before comes with an explanation`() {
+        show(CarDetailUiState.Content(DEMO_CAR_DETAILS, verdict = null, isCached = true))
+        compose.onNodeWithText("Cannot reach the server.", substring = true).assertIsDisplayed()
+        compose.onNodeWithText("Try again").performClick()
+        assertEquals(listOf("retry"), calls)
     }
 }

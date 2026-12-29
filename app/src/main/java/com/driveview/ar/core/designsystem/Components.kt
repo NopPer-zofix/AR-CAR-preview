@@ -4,6 +4,7 @@ import androidx.annotation.StringRes
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ColumnScope
+import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.heightIn
@@ -89,6 +90,7 @@ fun ScreenLayout(
     title: String,
     modifier: Modifier = Modifier,
     onBack: (() -> Unit)? = null,
+    actions: @Composable () -> Unit = {},
     content: @Composable ColumnScope.() -> Unit
 ) {
     Column(
@@ -96,8 +98,11 @@ fun ScreenLayout(
         verticalArrangement = Arrangement.spacedBy(16.dp)
     ) {
         if (onBack != null) {
-            IconButton(onBack) {
-                Icon(painterResource(R.drawable.ic_back), stringResource(R.string.back))
+            Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) {
+                IconButton(onBack) {
+                    Icon(painterResource(R.drawable.ic_back), stringResource(R.string.back))
+                }
+                actions()
             }
         }
         Text(title, Modifier.semantics { heading() }, style = MaterialTheme.typography.headlineMedium)

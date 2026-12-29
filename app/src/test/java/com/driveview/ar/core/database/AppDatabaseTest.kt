@@ -2,6 +2,7 @@ package com.driveview.ar.core.database
 
 import androidx.room3.Room
 import androidx.sqlite.driver.AndroidSQLiteDriver
+import com.driveview.ar.feature.cardetail.data.ViewedCar
 import com.driveview.ar.feature.listings.data.CarEntity
 import com.driveview.ar.feature.listings.domain.CarSort
 import com.driveview.ar.feature.search.data.SavedSearchRepositoryImpl
@@ -68,5 +69,16 @@ class AppDatabaseTest {
         database.savedValueDao().save(SavedValue("filters", """{"fuels": ["STEAM"]}"""))
         val repository = SavedSearchRepositoryImpl(database.savedValueDao())
         assertEquals(SavedSearch(), repository.search.first())
+    }
+
+    @Test
+    fun `only the latest viewed cars are kept`() = runTest {
+        val dao = database.viewedCarDao()
+        listOf("old" to 1L, "new" to 3L, "middle" to 2L).forEach { (id, time) -> dao.save(ViewedCar(id, "{}", time)) }
+        dao.keepLatest(2)
+        assertEquals(listOf(null, "middle", "new"), listOf("old", "middle", "new").map { dao.find(it)?.id })
+
+        dao.delete("new")
+        assertEquals(null, dao.find("new"))
     }
 }
