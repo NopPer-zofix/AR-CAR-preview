@@ -1,6 +1,5 @@
 package com.driveview.ar.feature.search.presentation
 
-import androidx.annotation.StringRes
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ColumnScope
@@ -22,7 +21,6 @@ import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.LiveRegionMode
 import androidx.compose.ui.semantics.Role
-import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.liveRegion
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.dp
@@ -33,6 +31,7 @@ import com.driveview.ar.core.designsystem.ChoiceChip
 import com.driveview.ar.core.designsystem.PrimaryButton
 import com.driveview.ar.core.designsystem.ScreenLayout
 import com.driveview.ar.core.designsystem.SecondaryButton
+import com.driveview.ar.core.designsystem.SectionTitle
 import com.driveview.ar.feature.search.domain.BodyType
 import com.driveview.ar.feature.search.domain.Fuel
 import com.driveview.ar.feature.search.domain.SearchFilters
@@ -103,11 +102,6 @@ private fun ColumnScope.SearchFilterFields(state: SearchUiState, viewModel: Sear
     }
 
     ArOnlyToggle(filters.arOnly, viewModel::onArOnlyChange)
-}
-
-@Composable
-private fun SectionTitle(@StringRes title: Int) {
-    Text(stringResource(title), Modifier.semantics { heading() }, style = MaterialTheme.typography.titleMedium)
 }
 
 @Composable
